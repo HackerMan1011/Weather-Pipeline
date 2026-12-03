@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: weather
+    catalog: workspace
+    schema: default
+    tables:
+    - name: weather_hourly_raw
+      columns:
+        - name : time
+          data_tests:
+          - not_null

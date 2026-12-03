@@ -2,3 +2,7 @@
 __pycache__
 output/
 .git
+venv/
+dbt/.user.yml
+dbt/logs/
+dbt/target/

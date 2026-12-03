@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: stg_ranked_weather
+    columns:
+      - name: time
+        data_tests:
+          - unique
+          - not_null

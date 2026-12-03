@@ -2,3 +2,7 @@ output/
 __pycache__/
 *.env
 .vscode/
+venv/
+dbt/.user.yml
+dbt/logs/
+dbt/target/
