@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: weather_daily_ist_dbt
+    columns:
+      - name: date
+        data_tests:
+          - unique
+          - not_null
