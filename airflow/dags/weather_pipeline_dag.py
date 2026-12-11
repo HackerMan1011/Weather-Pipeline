@@ -2,6 +2,7 @@ import pendulum, os
 from airflow.sdk import DAG
 from airflow.providers.standard.operators.python import PythonOperator
 from airflow.providers.databricks.operators.databricks import DatabricksSubmitRunOperator
+from airflow.providers.standard.operators.bash import BashOperator
 from datetime import timedelta
 
 def run_extract():
@@ -42,9 +43,14 @@ with DAG(
             task_id="run_notebook",
             databricks_conn_id="databricks_default",
             tasks=[ { "task_key": "weather_load",
-                      "notebook_task": { "notebook_path": f"/Workspace/Users/{os.environ['DATABRICKS_USERNAME']}/weather_load" } } ],
+                      "notebook_task": { "notebook_path": f"/Workspace/Users/{os.environ['DATABRICKS_USER_FOLDER']}/weather_load" } } ],
             retries=1,
             retry_delay=timedelta(minutes=5)
         )
+    run_dbt = BashOperator(task_id='run_dbt',
+                           bash_command='/home/airflow/dbt-venv/bin/dbt build --project-dir /opt/airflow/weather_pipeline/dbt --profiles-dir /opt/airflow/weather_pipeline/dbt',
+                           retries=1,
+                           retry_delay=timedelta(minutes=5))
+    
     extraction >> transformation >> validation >> loading
-    validation >> databricks_uploading >> run_notebook
+    validation >> databricks_uploading >> run_notebook >> run_dbt

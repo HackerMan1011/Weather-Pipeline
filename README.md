@@ -136,7 +136,7 @@ You need a Databricks Free Edition account.
 
 1. In Databricks, create a volume `raw_files` in `workspace.default`, and a notebook named `weather_load` with the PySpark steps above.
 2. Create a personal access token. Mine expires after 30 days.
-3. In `airflow/.env` set `DATABRICKS_URL` (workspace URL), `DATABRICKS_USERNAME` (the user folder holding the notebook) and `DATABRICKS_TOKEN`. These stay out of Git; `airflow/.env.example` has placeholders.
+3. In `airflow/.env` set `DATABRICKS_URL` (workspace URL), `DATABRICKS_USER_FOLDER` (the user folder holding the notebook) and `DATABRICKS_TOKEN`. These stay out of Git; `airflow/.env.example` has placeholders.
 4. From `airflow/`, rebuild with `docker compose up -d --build`. The custom image (`airflow/Dockerfile`) adds `apache-airflow-providers-databricks` (pinned).
 5. Create the Airflow connection once. It is stored in Airflow's metadata database, so it is lost if that Docker volume is deleted:
    ```
