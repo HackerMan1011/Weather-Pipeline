@@ -1,41 +1,18 @@
 services:
-  postgres:
-    image: postgres:16
-    container_name: my_postgres
-    environment:
-      POSTGRES_USER : ${POSTGRES_USER}
-      POSTGRES_PASSWORD : ${POSTGRES_PASSWORD}
-      POSTGRES_DB : ${POSTGRES_DB}
-    ports:
-      - "5433:5432"
-    volumes:
-      - pgData:/var/lib/postgresql/data
-    networks:
-      - default
-      - weather_net
-    healthcheck:
-      test: ["CMD","pg_isready","-U","${POSTGRES_USER}","-d","${POSTGRES_DB}"]
-      interval: 5s
-      retries: 6
-  
+ 
   pipeline:
     image: weather-script:latest
     build: "."
     environment:
-      POSTGRES_HOST : "postgres"
+      POSTGRES_HOST : "my_postgres"
       POSTGRES_PORT : "5432"
     env_file:
       - ".env"
     volumes: 
       - "./output:/usr/python/output"
-    depends_on:
-      postgres:
-        condition : service_healthy
-    restart: unless-stopped
+    networks:
+      - weather_net
     profiles: ["standalone"]
-  
-volumes:
-  pgData:
 
 networks:
   weather_net:
