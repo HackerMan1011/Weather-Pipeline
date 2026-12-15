@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: One row per calendar day (IST), 2026-01-01 to 2027-12-31.
+    columns:
+      - name: date_key
+        description: Primary key. The calendar date
+        data_tests:
+          - unique
+          - not_null
+      - name: is_weekend
+        description: Determines if the date is on a weekend or not.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: 
+                values: ['Y','N']
+      - name: day_name
+        description: Provides the day of the calendar date.
+        data_tests:
+          - not_null
+      - name: month_name
+        description: Provides the month of the calendar date.
+        data_tests:
+          - not_null
+
+  - name: dim_hour
+    description: One row per hour of the day (0 to 23), with a day-part label.
+    columns:
+      - name: hour_key
+        description: Primary key. The hour of the day (24 hr format)
+        data_tests:
+          - unique
+          - not_null
+      - name: day_part
+        description: Morning, Afternoon, Evening or Night.
+        data_tests:
+          - not_null
+
+  - name: dim_weather_run
+    description: Stores the run date and the time of the weather API request
+    columns:
+      - name: run_key
+        description: Primary key. The timestamp when the run fetched the forecast.
+        data_tests:
+          - unique
+          - not_null
+      - name: run_date_key
+        description: Returns date of the run in IST.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: run_hour_key
+        description: Return the hour (0-23) of the run in IST.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_hour')
+                field: hour_key
+
+  - name: fact_weather_hourly
+    description: Fact table with one row per forecast hour per run
+    columns:
+      - name: date_key
+        description: The calendar date of the forecast in IST.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: hour_key
+        description: The hour of the forecast (0-23) in IST.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: 
+                to: ref('dim_hour')
+                field: hour_key
+      - name: run_key
+        description: The timestamp when the run fetched the forecast.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: 
+                to: ref('dim_weather_run')
+                field: run_key
+
+
