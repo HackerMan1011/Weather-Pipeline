@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: stg_weather_all_runs
+    description: Staging table for all fact and dim_weather_run tables - One row per forecast hour per calendar date per run. Contains history of all runs. 
+    columns:
+      - name: time
+        description: Timestamp of the forecast hour in UTC
+        data_tests:
+          - not_null
+      - name: fetched_at
+        description: Timestamp of the weather API request
+        data_tests:
+          - not_null
