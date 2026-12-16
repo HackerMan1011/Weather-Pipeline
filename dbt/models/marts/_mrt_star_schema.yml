@@ -91,4 +91,29 @@ models:
                 to: ref('dim_weather_run')
                 field: run_key
 
+  - name: fact_weather_daily_aggregate
+    description: Fact table with aggregated values as one row per day in IST from the fact_weather_hourly 
+    columns:
+      - name: date_key
+        description: The calendar date of the forecast in IST.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: avg_temp
+        description: Average temperature in Celsius across a calendar date, aggregated using hourly temperature.
+        data_tests:
+          - not_null
+      - name: max_feels_like
+        description: Max apparent temperature in Celsius across a calendar date, aggregated using hourly temperature.
+        data_tests:
+          - not_null
+      - name: total_rain
+        description: Sum of rain in mm across a calendar date, aggregated using hourly rainwater recorded.
+        data_tests:
+          - not_null
+      
 
